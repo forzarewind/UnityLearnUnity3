@@ -9,6 +9,7 @@ public class PlayerController : MonoBehaviour
     public float jumpForce = 10;
     public float gravityModifer;
     public bool isOnGround = true;
+    public bool GameOver = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -29,6 +30,17 @@ public class PlayerController : MonoBehaviour
     }
     private void OnCollisionEnter(Collision collision)
     {
-        isOnGround = true;
+
+        if (collision.gameObject.CompareTag("ground"))
+        {
+            isOnGround = true;
+        }
+        else if (collision.gameObject.CompareTag("obstacle"))
+        {
+            GameOver = true;
+            Debug.Log("GAME OVER!");
+        }
+            
+        
     }
 }
